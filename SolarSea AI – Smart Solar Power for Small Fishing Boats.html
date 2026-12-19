@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SolarSea AI – Smart Solar Power for Small Fishing Boats</title>
+<meta name="claude:search" content="Project website for SolarSea AI, a prototype solar power and energy-monitoring system for small fishing boats, made by the Green Energy Squad for SDG 7. Visitors read the problem, the system design and test status, and try an illustrative battery-runtime calculator. Deep sea-blue and sun-amber look; similar to a student SDG showcase or clean-energy project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f8;--surface:#fff;--ink:#0b2a3a;--muted:#4b6472;--line:#cfdde3;--sea:#0d4a62;--sun:#f2a516;--sunink:#7a4a00;--ok:#1d7a4f;--warn:#a65d00;
+--hero1:#06283a;--hero2:#0d4a62;--head:'Bricolage Grotesque','Trebuchet MS',sans-serif;--body:'Public Sans','Segoe UI',Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a24;--surface:#0d2938;--ink:#e6f0f4;--muted:#9bb5c2;--line:#1f4254;--sea:#7cc6e3;--sunink:#ffd27a;--ok:#5ed39a;--warn:#ffb74d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071a24;--surface:#0d2938;--ink:#e6f0f4;--muted:#9bb5c2;--line:#1f4254;--sea:#7cc6e3;--sunink:#ffd27a;--ok:#5ed39a;--warn:#ffb74d;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+h3{font-size:1.2rem}
+p{max-width:68ch;margin:0 0 1em}
+section{padding:56px 0}
+.muted{color:var(--muted)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--hero1);color:#e6f0f4}
+nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;padding-top:12px;padding-bottom:12px;white-space:nowrap}
+nav b{font-family:var(--head);font-size:1.1rem;margin-right:auto}
+nav a{text-decoration:none;font-size:.92rem;opacity:.85}
+nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:linear-gradient(180deg,var(--hero1) 0%,var(--hero2) 78%);color:#fff;padding:64px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(2.3rem,7vw,4.4rem);font-weight:800;max-width:15ch}
+.hero p{font-size:1.15rem;color:#cfe4ee}
+.tag{display:inline-block;border:1px solid #ffffff55;border-radius:99px;padding:3px 12px;font-size:.85rem;color:#ffd27a;margin-bottom:18px}
+.btn{display:inline-block;background:var(--sun);color:#2b1a00;font-weight:600;padding:12px 22px;border-radius:8px;text-decoration:none;margin:6px 10px 6px 0}
+.btn.alt{background:transparent;color:#fff;border:1px solid #ffffff77}
+.scene{display:block;width:100%;height:auto;margin-top:28px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 22px}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:500;font-size:.95rem}
+.flow i{font-style:normal;color:var(--muted)}
+.flow.sun span{border-left:4px solid var(--sun)}
+.flow.sea span{border-left:4px solid var(--sea)}
+.notice{border-left:4px solid var(--sun);background:var(--surface);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.95rem;margin:0 0 22px;max-width:70ch}
+.calc{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+.row{margin-bottom:14px}
+.row label{display:flex;justify-content:space-between;font-weight:500;font-size:.95rem}
+.row output{color:var(--sea);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--sun)}
+.big{font-family:var(--head);font-size:clamp(2rem,6vw,3rem);font-weight:800;line-height:1}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.bar div{height:100%;background:var(--sun);transition:width .25s}
+dl{margin:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.95rem}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;text-align:right}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head)}
+.pend{color:var(--warn);font-weight:600}
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.dash div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.dash b{display:block;font-family:var(--head);font-size:1.7rem}
+.dash small{color:var(--muted)}
+.sdg{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.sdg span{background:var(--sea);color:var(--bg);border-radius:8px;padding:8px 12px;font-weight:600;font-size:.9rem}
+:root:not([data-theme="dark"]) .sdg span{color:#fff}
+footer{background:var(--hero1);color:#b9d3df;padding:28px 0;font-size:.92rem}
+footer p{margin:.3em 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero1);z-index:10}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar div{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>SolarSea AI</b><a href="#problem">Problem</a><a href="#system">System</a><a href="#calculator">Calculator</a><a href="#status">Status</a><a href="#team">Team</a></div></nav>
+
+<header class="hero">
+<div class="wrap">
+<span class="tag">SDG 7 · Affordable and Clean Energy · Prototype</span>
+<h1>Know how much power your boat has left.</h1>
+<p>SolarSea AI is a solar-powered energy monitor for small fishing boats. It tracks what the panel makes and what the boat uses, and estimates how long the battery will last.</p>
+<a class="btn" href="#calculator">Try the runtime calculator</a><a class="btn alt" href="#system">See how it works</a>
+</div>
+<svg class="scene" viewBox="0 0 1000 190" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A small fishing boat with a solar panel on a calm sea at sunrise">
+<circle cx="720" cy="120" r="70" fill="#f2a516"/>
+<circle cx="720" cy="120" r="100" fill="#f2a516" opacity=".18"/>
+<rect x="0" y="120" width="1000" height="70" fill="#0d4a62"/>
+<path d="M0 135 Q60 125 120 135 T240 135 T360 135 T480 135 T600 135 T720 135 T840 135 T960 135 L1000 135 V190 H0Z" fill="#0a3b50"/>
+<path d="M0 160 Q70 150 140 160 T280 160 T420 160 T560 160 T700 160 T840 160 T980 160 L1000 160 V190 H0Z" fill="#072c3d"/>
+<g transform="translate(250 70)">
+<path d="M0 50 H190 L168 82 H26Z" fill="#e8eef1"/>
+<path d="M0 50 H190 L186 58 H4Z" fill="#c4452d"/>
+<rect x="60" y="22" width="50" height="28" fill="#cfdde3"/>
+<rect x="68" y="30" width="14" height="12" fill="#0d4a62"/><rect x="88" y="30" width="14" height="12" fill="#0d4a62"/>
+<rect x="46" y="14" width="78" height="8" fill="#0b2a3a"/>
+<path d="M130 44 L150 14 H190 L172 44Z" fill="#12425a" stroke="#f2a516" stroke-width="2"/>
+<path d="M141 29 H181 M160 14 L152 44 M171 14 L162 44" stroke="#f2a516" stroke-width="1" opacity=".7"/>
+</g>
+</svg>
+</header>
+
+<main>
+<section id="problem"><div class="wrap">
+<h2>Power at sea is hard to see</h2>
+<p>Small boats may have no monitored power source for lights, a fan and phone charging. Fishermen often can’t tell how much energy is left or how long it will last. A flat battery means no lights and no phone. Fuel-based backup power adds cost, noise and emissions.</p>
+<div class="grid g3">
+<div class="box"><h3>7.96 lakh</h3><p class="muted">fisherfolk in Tamil Nadu, in about 2.02 lakh families (CMFRI Marine Fisheries Census 2016, as cited in the team’s presentation).</p></div>
+<div class="box"><h3>37.7 lakh</h3><p class="muted">marine fisherfolk in India. Only 42,656 of 1.64 lakh fishing crafts are mechanized (same source).</p></div>
+<div class="box"><h3>The gap</h3><p class="muted">Solar power, energy monitoring, runtime estimates and safety information are usually separate. SolarSea AI aims to bring them into one low-cost dashboard.</p></div>
+</div>
+</div></section>
+
+<section id="system" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+<h2>How the system works</h2>
+<p>Two connected paths: one carries energy, the other carries data.</p>
+<h3>Energy path</h3>
+<div class="flow sun"><span>Solar panel</span><i>→</i><span>Charge controller</span><i>→</i><span>Protected battery</span><i>→</i><span>Lights, fan, phone charger</span></div>
+<h3>Data path</h3>
+<div class="flow sea"><span>Voltage and current sensors + GPS</span><i>→</i><span>ESP32</span><i>→</i><span>Cloud database (planned)</span><i>→</i><span>Web dashboard</span></div>
+<div class="grid g2">
+<div class="box"><h3>Planned dashboard</h3><p class="muted">Solar generation, battery level, load and usage history; latest GPS position and trip history; wind, wave and official storm advisories; estimated runtime, low-battery status and SOS status.</p></div>
+<div class="box"><h3>Runtime estimate</h3><p class="muted">The first version uses a simple, transparent rule-based estimate (the calculator below). A trained AI model needs real battery and load data first, and none has been trained yet.</p></div>
+</div>
+<p class="notice"><b>Safety:</b> choose parts to match the real battery type, voltage and maximum current. Use a fuse and battery protection, keep electronics water-tight, and have the wiring checked by a qualified person before installing on a boat.</p>
+</div></section>
+
+<section id="calculator"><div class="wrap">
+<h2>Battery runtime calculator</h2>
+<p class="notice">This is an illustration with adjustable sample values. It is not a live reading and not a measured result.</p>
+<div class="calc">
+<div class="box">
+<div class="row"><label for="cap">Battery size <output id="o-cap"></output></label><input id="cap" type="range" min="200" max="1500" step="50" value="600"></div>
+<div class="row"><label for="pan">Solar panel <output id="o-pan"></output></label><input id="pan" type="range" min="0" max="300" step="10" value="100"></div>
+<div class="row"><label for="sun">Full-sun hours per day <output id="o-sun"></output></label><input id="sun" type="range" min="0" max="7" step="0.5" value="4"></div>
+<div class="row"><label for="hl">Lights, 20 W, hours per day <output id="o-hl"></output></label><input id="hl" type="range" min="0" max="16" step="1" value="8"></div>
+<div class="row"><label for="hf">Fan, 15 W, hours per day <output id="o-hf"></output></label><input id="hf" type="range" min="0" max="16" step="1" value="6"></div>
+<div class="row"><label for="hp">Phone charging, 10 W, hours per day <output id="o-hp"></output></label><input id="hp" type="range" min="0" max="8" step="1" value="3"></div>
+</div>
+<div class="box" aria-live="polite">
+<p class="muted" style="margin-bottom:6px">Estimated runtime with no sun after a full charge</p>
+<div class="big" id="days"></div>
+<div class="bar"><div id="fill"></div></div>
+<p id="verdict" style="margin-top:10px"></p>
+<dl><dt>Energy used per day</dt><dd id="use"></dd><dt>Solar energy per day</dt><dd id="gen"></dd><dt>Net per day</dt><dd id="net"></dd></dl>
+<p class="muted" style="font-size:.85rem;margin-top:14px">Assumes 80% of the battery is usable and 70% of the panel’s rating reaches the battery. Real values depend on the equipment and weather.</p>
+</div>
+</div>
+</div></section>
+
+<section style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Dashboard preview</h2>
+<p class="notice">Sample values only, to show the layout. The demo has no live GPS, weather, boundary or SOS services.</p>
+<div class="dash">
+<div><small>Solar now</small><b>62 W</b></div>
+<div><small>Battery</small><b>74%</b></div>
+<div><small>Load now</small><b>38 W</b></div>
+<div><small>Est. runtime</small><b>1.8 days</b></div>
+</div>
+<div class="wide"><svg viewBox="0 0 600 170" width="100%" style="min-width:420px" role="img" aria-label="Sample chart of solar energy generated and energy used over seven days">
+<g font-family="Public Sans,Arial,sans-serif" font-size="12" fill="currentColor">
+<line x1="30" y1="130" x2="590" y2="130" stroke="var(--line)"/>
+<g id="bars"></g>
+<rect x="30" y="150" width="12" height="12" fill="var(--sun)"/><text x="48" y="161">Solar generated (sample)</text>
+<rect x="210" y="150" width="12" height="12" fill="var(--sea)"/><text x="228" y="161">Energy used (sample)</text>
+</g></svg></div>
+</div></section>
+
+<section id="status"><div class="wrap">
+<h2>Where the project stands</h2>
+<p>This is a prototype. The documents and presentation are complete; hardware integration and testing are still ahead. No measured results are claimed.</p>
+<div class="wide"><table>
+<thead><tr><th>Test</th><th>What it checks</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Solar charging</td><td>Battery charges under suitable sunlight</td><td class="pend">Pending</td></tr>
+<tr><td>Sensor accuracy</td><td>Readings against a calibrated reference meter</td><td class="pend">Pending</td></tr>
+<tr><td>Runtime estimate</td><td>Predicted runtime against measured use over repeated trials</td><td class="pend">Pending</td></tr>
+<tr><td>GPS update</td><td>Position accuracy and update reliability</td><td class="pend">Pending</td></tr>
+<tr><td>Dashboard transfer</td><td>Data delivery and offline buffering</td><td class="pend">Pending</td></tr>
+<tr><td>Alert logic</td><td>Tested with safe simulated conditions before any field use</td><td class="pend">Pending</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:28px">Next steps</h3>
+<p>Safe hardware assembly and sensor calibration, ESP32 to cloud connection, trusted GPS and marine-advisory sources, real battery and load data for the runtime model, and a supervised field evaluation with fishing communities.</p>
+</div></section>
+
+<section id="team" style="background:var(--surface);border-top:1px solid var(--line)"><div class="wrap">
+<h2>Green Energy Squad</h2>
+<div class="grid g3">
+<div class="box"><h3>Muthu Mari R</h3><p class="muted">AIDS</p></div>
+<div class="box"><h3>Saravanakumar</h3><p class="muted">VLSI</p></div>
+<div class="box"><h3>Aadityan</h3><p class="muted">Biotechnology</p></div>
+<div class="box"><h3>Dinesh</h3><p class="muted">CSE</p></div>
+</div>
+<h3 style="margin-top:28px">Sustainable Development Goals</h3>
+<div class="sdg"><span>SDG 7 Affordable and Clean Energy</span><span>SDG 13 Climate Action</span><span>SDG 14 Life Below Water</span><span>SDG 8 Decent Work</span></div>
+<p class="muted" style="margin-top:18px">Academic Year 2026–27, Semester 1. Expected benefits (lower fuel cost and emissions, better access to light and phone charging) still need field measurement.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p><b>SolarSea AI</b> – Smart Solar Power for Small Fishing Boats</p><p>Prototype project by Green Energy Squad. Not certified for operational use.</p></div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ids=['cap','pan','sun','hl','hf','hp'];
+var units={cap:' Wh',pan:' W',sun:' h',hl:' h',hf:' h',hp:' h'};
+function calc(){
+  var v={};ids.forEach(function(i){v[i]=parseFloat($(i).value);$('o-'+i).textContent=v[i]+units[i];});
+  var use=v.hl*20+v.hf*15+v.hp*10;
+  var gen=v.pan*v.sun*0.7;
+  var net=gen-use;
+  var usable=v.cap*0.8;
+  $('use').textContent=Math.round(use)+' Wh';
+  $('gen').textContent=Math.round(gen)+' Wh';
+  $('net').textContent=(net>=0?'+':'')+Math.round(net)+' Wh';
+  var d=use>0?usable/use:Infinity;
+  $('days').textContent=isFinite(d)?(d>=10?Math.round(d):d.toFixed(1))+' days':'No load';
+  $('fill').style.width=Math.min(100,isFinite(d)?d/5*100:100)+'%';
+  var t;
+  if(use===0)t='Nothing is drawing power in this setup.';
+  else if(net>=0)t='On a day like this, the panel covers the daily use, so the battery is not drained.';
+  else{var dn=usable/(-net);t='With these sun hours, the battery would last about '+(dn>=10?Math.round(dn):dn.toFixed(1))+' days.';}
+  $('verdict').textContent=t;
+}
+ids.forEach(function(i){$(i).addEventListener('input',calc)});
+calc();
+var g=[310,280,120,300,330,260,290],u=[240,250,230,260,245,240,255],mx=360,s='';
+var days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+for(var k=0;k<7;k++){
+  var x=50+k*78,h1=g[k]/mx*105,h2=u[k]/mx*105;
+  s+='<rect x="'+x+'" y="'+(130-h1)+'" width="22" height="'+h1+'" fill="var(--sun)"/>';
+  s+='<rect x="'+(x+24)+'" y="'+(130-h2)+'" width="22" height="'+h2+'" fill="var(--sea)"/>';
+  s+='<text x="'+(x+8)+'" y="145">'+days[k]+'</text>';
+}
+$('bars').innerHTML=s;
+})();
+</script>
+</body>
+</html>
